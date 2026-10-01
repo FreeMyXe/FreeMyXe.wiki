@@ -2,12 +2,6 @@ FreeMyXe tries to make things as identical to a usual RGH/JTAG environment as po
 
 **This is information to anyone developing XEX homebrew, it is not useful for you if you just want to *use* homebrew.**
 
-## Use XexTool to encrypt as retail before releasing
-
-A 360 running FreeMyXe can't boot devkit-encrypted XEX files, even if it can boot unsigned ones.
-
-You can use XexTool to re-encrypt your homebrew as retail - `XexTool.exe -m r -e e -r a YourHomebrew.xex` - if you use any DLLs, make sure they're retail-crypted too.
-
 ## Catch any crashes / stability test your code
 
 Dashlaunch usually intercepts crashes on an RGH/JTAG so it's not as big of a deal, and even if you crash harder than that, rebooting takes only up to a minute on a well-installed RGH. Under FreeMyXe, any uncaught exceptions will just crash the entire system, and force the user to run the exploit again which can take several hours.
@@ -16,7 +10,7 @@ You can add your own crash and exception handler using C++ try/catch blocks (or 
 
 ## Keep required reboots to a minimum
 
-Try to do as much as you can at runtime. Any reboots, either requested or forced, will mean the user has to run the exploit again which can take a few hours.
+Try to do as much as you can at runtime. Any reboots, either requested or forced, will mean the user has to run the exploit again which can take a few ~~hours.~~ seconds to minutes, as of BadUpdate 1.2, but still inconvinient compared to on RGH/JTAG.
 
 ## DO NOT WRITE TO THE NAND
 
