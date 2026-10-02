@@ -1,14 +1,21 @@
-FreeMyXe 1.0 and later support automatic patching, skipping the button prompt asking if you want to continue or boot XeLL.
+As of FreeMyXe 1.2, the `FreeMyXe.ini` file can be used to configure automatic patching, skipping the button prompt asking if you want to continue or boot XeLL. A different option can be taken if the system is booted with the eject button, useful if you are using the ABadAvatar entrypoint.
 
-To configure this, edit the file named `FreeMyXe_auto.txt` and place it in your BadUpdatePayload folder.
+In the **`[Auto]`** section of the INI file, the key **Default** determines what to do if the console is booted normally, and **Eject** determines what to do if the console is booted with the eject button.
 
+**Valid options:**
+
+* "off" - Default, shows FreeMyXe prompt
+* "patch" - Auto patch hypervisor/HV and kernel without being asked.
+* "xell" - Auto launch XeLL without being asked.
+
+**For example - if you want to automatically patch when booted normally, and boot XeLL if booted with eject:**
+
+```ini
+[Auto]
+Default=patch
+Eject=xell
 ```
-off
-# off   = Default.
-# patch = Auto patch hypervisor/HV and kernel without being asked.
-# xell  = Auto launch XeLL without being asked.
-#
-# https://github.com/FreeMyXe/FreeMyXe/wiki/Automatic_Patching
-```
 
-The first line should be the mode you want to automatically boot to, with "patch" patching the hypervisor/kernel and "xell" booting into XeLL Reloaded.
+---
+
+Previous versions of FreeMyXe (1.0 - 1.1) allowed configuring automatic patching with `FreeMyXe_auto.txt`. Please see the contents of this file for more information.
